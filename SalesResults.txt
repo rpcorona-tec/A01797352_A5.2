@@ -1,14 +1,18 @@
+Errores:
+Producto desconocido (no encontrado en catalogo) 22: 'Elotes'
+Producto desconocido (no encontrado en catalogo) 36: 'Frijoles'
+
 Totales por SALE_ID
-Total de Venta [1]: 83.39
-Total de Venta [2]: 67.57
-Total de Venta [3]: 144.74
-Total de Venta [4]: 87.23
-Total de Venta [5]: 94.33
-Total de Venta [6]: 239.04
-Total de Venta [7]: 182.11
-Total de Venta [8]: 407.30
-Total de Venta [9]: 851.43
-Total de Venta [10]: 324.72
+Total de Venta [1]: 4969.25
+Total de Venta [2]: 6352.61
+Total de Venta [3]: 7163.70
+Total de Venta [4]: 11838.37
+Total de Venta [5]: 6829.96
+Total de Venta [6]: 4763.14
+Total de Venta [7]: 923.48
+Total de Venta [8]: 19848.61
+Total de Venta [9]: 10390.29
+Total de Venta [10]: 92155.96
 
 Gran total:
-2481.86
+165235.37

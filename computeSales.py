@@ -1,5 +1,3 @@
-
-
 """Actividad 5.2
 """
 
@@ -24,28 +22,56 @@ def build_price_map(catalogue):
 
 
 def compute_totals_by_sale_id(price_map, sales):
-    """Calcula el total por SALE_ID y el total general."""
+    """Calcula el total por SALE_ID y el total general.
+
+    Req3:
+    - Si hay datos inválidos, mostramos el error en consola y continuamos.
+    """
     totals_by_sale_id = {}
     grand_total = 0.0
+    errors = []
 
-    for sale in sales:
-        sale_id = sale.get("SALE_ID")
-        product = sale.get("Product")
-        quantity = float(sale.get("Quantity"))
+    for index, sale in enumerate(sales, start=1):
+        try:
+            sale_id = sale.get("SALE_ID")
+            product = sale.get("Product")
+            quantity = float(sale.get("Quantity"))
 
-        line_total = price_map[product] * quantity
-        grand_total += line_total
+            if sale_id is None:
+                raise ValueError("Missing SALE_ID")
 
-        if sale_id not in totals_by_sale_id:
-            totals_by_sale_id[sale_id] = 0.0
-        totals_by_sale_id[sale_id] += line_total
+            if not product:
+                raise ValueError("Missing Product")
 
-    return totals_by_sale_id, grand_total
+            if product not in price_map:
+                raise KeyError(product)
+
+            line_total = price_map[product] * quantity
+            grand_total += line_total
+
+            if sale_id not in totals_by_sale_id:
+                totals_by_sale_id[sale_id] = 0.0
+            totals_by_sale_id[sale_id] += line_total
+
+        except KeyError as exc:
+            message = f"Producto desconocido (no encontrado en catalogo) {index}: {exc}"
+            print(message, file=sys.stderr)
+            errors.append(message)
+            continue
+
+    return totals_by_sale_id, grand_total, errors
 
 
-def write_results(totals_by_sale_id, grand_total: float):
+def write_results(totals_by_sale_id, grand_total: float, errors):
     """Imprime en consola y escribe el resultado en SalesResults.txt."""
-    lines = ["Totales por SALE_ID"]
+    lines = []
+
+    if errors:
+        lines.append("Errores:")
+        lines.extend(errors)
+        lines.append("")
+
+    lines.append("Totales por SALE_ID")
 
     # Ordenamos por SALE_ID para que sea fácil de leer.
     for sale_id in sorted(totals_by_sale_id):
@@ -78,9 +104,9 @@ def main(argv):
     sales = load_json(sales_path)
 
     price_map = build_price_map(catalogue)
-    totals_by_sale_id, grand_total = compute_totals_by_sale_id(price_map, sales)
+    totals_by_sale_id, grand_total, errors = compute_totals_by_sale_id(price_map, sales)
 
-    write_results(totals_by_sale_id, grand_total)
+    write_results(totals_by_sale_id, grand_total, errors)
     return 0
 
 
