@@ -1,6 +1,6 @@
 Errores:
-Producto desconocido (no encontrado en catalogo) 22: 'Elotes'
-Producto desconocido (no encontrado en catalogo) 36: 'Frijoles'
+Producto desconocido (no encontrado en catálogo) en índice 22: 'Elotes'
+Producto desconocido (no encontrado en catálogo) en índice 36: 'Frijoles'
 
 Totales por SALE_ID
 Total de Venta [1]: 4969.25
@@ -17,5 +17,5 @@ Total de Venta [10]: 92155.96
 Gran total:
 165235.37
 
-Tiempo de ejecucción (segundos):
-0.000249
+Tiempo de ejecución (segundos):
+0.000786

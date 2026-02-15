@@ -1,0 +1,7 @@
+pylint computeSales.py
+************* Module computeSales
+computeSales.py:123:0: C0304: Final newline missing (missing-final-newline)
+computeSales.py:1:0: C0103: Module name "computeSales" doesn't conform to snake_case naming style (invalid-name)
+
+------------------------------------------------------------------
+Your code has been rated at 9.73/10 (previous run: 9.88/10, -0.15)

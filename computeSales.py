@@ -13,6 +13,8 @@ Salida:
 - Escribe resultados en el archivo SalesResults.txt.
 """
 
+# pylint: disable=invalid-name
+
 import json
 import sys
 import time
